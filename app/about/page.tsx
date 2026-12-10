@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import RetentionChat from "../RetentionChat";
 import Footer from "../Footer";
+import SiteNav from "../SiteNav";
 
 const founders = [
   { n:"01", name:"Ganesh Kamble", role:"Co-founder, RetentionMax", photo:"/about/ganesh-kamble.jpg", tagline:{ text:"The_CLTV_Guy · Retention Simplified", href:"https://thecltvguy.retentionmax.in" }, pop:"12+ YRS LIFECYCLE", points:["12+ years in lifecycle and CRM; $10M+ incremental revenue driven","Ex Häfele, Hiranandani, Cox & Kings (ezeego1), Future Group, Accenture (analytics)","CLTV, RFM, cohort and market-basket analytics behind every plan","18 brands including Godrej Properties, MuscleTech India, Mackly"], brands:"/about/ganesh-brands.png", brandsAlt:"ezeego1, Häfele, Sugar, Future Group, Accenture, MuscleTech, Allmax, Mackly", tone:"violet" },
@@ -11,7 +12,6 @@ const founders = [
 
 export default function AboutPage() {
   const root = useRef<HTMLElement>(null);
-  const [menu,setMenu] = useState(false);
   useEffect(() => {
     const page = root.current;
     if (!page) return;
@@ -21,7 +21,7 @@ export default function AboutPage() {
   },[]);
 
   return <main className="about-page" ref={root}>
-    <nav className="nav shell"><a className="logo" href="/"><img src="/retentionmax-logo.png" alt="RetentionMax" width="404" height="176" /></a><button className="menu" onClick={()=>setMenu(!menu)} aria-label="Toggle navigation">MENU</button><div className={`links ${menu?"open":""}`}><a href="/services">Services</a><a href="/about">About</a><a href="/#process">Process</a></div><a href="/#audit" className="nav-cta">Free retention audit <span>↗</span></a></nav>
+    <SiteNav />
 
     <header className="about-hero shell">
       <span className="about-kicker"><i/> ABOUT RETENTIONMAX / BUILT FOR ORDER NUMBER TWO</span>
@@ -48,7 +48,7 @@ export default function AboutPage() {
 
     <section className="about-principles"><div className="shell"><div className="about-section-head" data-about-reveal><span>03 / HOW WE THINK</span><h2>Principles before<br/><em>playbooks.</em></h2></div><div className="principle-list">{[["01","See the whole customer","Channels are delivery mechanisms. The relationship is the strategy."],["02","Connect to economics","Every journey should improve repeat rate, margin or lifetime value."],["03","Protect attention","More messages are not the goal. More useful moments are."],["04","Build to learn","Testing is not a campaign phase; it is how the system compounds."]].map((item,index)=><article data-about-reveal style={{"--principle-delay":`${index*100}ms`} as React.CSSProperties} key={item[0]}><span>{item[0]}</span><i>✦</i><h3>{item[1]}</h3><p>{item[2]}</p></article>)}</div></div></section>
 
-    <section className="about-close"><div className="shell" data-about-reveal><span>LET’S BUILD THE SECOND PURCHASE</span><h2>Bring us the customer.<br/><em>We’ll find the opportunity.</em></h2><a href="/#audit">Start with a free audit <span>↗</span></a></div></section>
+    <section className="about-close"><div className="shell" data-about-reveal><span>LET’S BUILD THE SECOND PURCHASE</span><h2>Bring us the customer.<br/><em>We’ll find the opportunity.</em></h2><a href="/free-retention-audit">Start with a free audit <span>↗</span></a></div></section>
 
     <Footer />
     <RetentionChat/>

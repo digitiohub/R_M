@@ -1,12 +1,14 @@
 "use client";
 
-import { Fragment, FormEvent, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import MaxApproach from "./MaxApproach";
 import RetentionChat from "./RetentionChat";
 import Footer from "./Footer";
+import SiteNav from "./SiteNav";
+import AuditForm from "./AuditForm";
 import TestimonialSlider from "./TestimonialSlider";
 import RewardsSection from "./RewardsSection";
-import { testimonials } from "./content/site";
+import { clients, testimonials } from "./content/site";
 
 function Starfield() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -120,16 +122,16 @@ function Starfield() {
 }
 
 const buildServices = [
-  { name: "Email Marketing", icon: "/service-icons/email.svg", tag: "EMAIL", kicker: "EMAIL MARKETING", color: "#d65cff", desc: "Send personalized emails at scale—from a welcome series to perfectly timed win-back." },
-  { name: "WhatsApp Marketing", icon: "/service-icons/whatsapp.svg", tag: "WA", kicker: "CONVERSATIONAL GROWTH", color: "#2db6f5", desc: "High-intent conversations, automated thoughtfully around purchases, replenishment and support." },
-  { name: "SMS Campaigns", icon: "/service-icons/sms.svg", tag: "SMS", kicker: "TIMELY CONVERSION", color: "#f08c28", desc: "Concise, well-timed messages built for urgency without eroding customer trust." },
-  { name: "Web Push", icon: "/service-icons/push.svg", tag: "PUSH", kicker: "RE-ENGAGEMENT LAYER", color: "#5bd12a", desc: "Bring known customers back with that nudge at the right moment." },
+  { name: "Email Marketing", href: "/email-marketing-for-d2c", icon: "/service-icons/email.svg", tag: "EMAIL", kicker: "EMAIL MARKETING", color: "#d65cff", desc: "Send personalized emails at scale—from a welcome series to perfectly timed win-back." },
+  { name: "WhatsApp Marketing", href: "/whatsapp-marketing-for-d2c", icon: "/service-icons/whatsapp.svg", tag: "WA", kicker: "CONVERSATIONAL GROWTH", color: "#2db6f5", desc: "High-intent conversations, automated thoughtfully around purchases, replenishment and support." },
+  { name: "SMS Campaigns", href: "/sms-marketing-for-d2c", icon: "/service-icons/sms.svg", tag: "SMS", kicker: "TIMELY CONVERSION", color: "#f08c28", desc: "Concise, well-timed messages built for urgency without eroding customer trust." },
+  { name: "Web Push", href: "/web-push-for-d2c", icon: "/service-icons/push.svg", tag: "PUSH", kicker: "RE-ENGAGEMENT LAYER", color: "#5bd12a", desc: "Bring known customers back with that nudge at the right moment." },
   { name: "Segmentation", icon: "/service-icons/segmentation.svg", tag: "DATA", kicker: "SHARPER RELEVANCE", desc: "Turn behavioral and purchase data into living audiences your team can actually activate." },
   { name: "Automation", icon: "/service-icons/automation.svg", tag: "FLOW", kicker: "ALWAYS-ON JOURNEYS", desc: "A connected journey system that reacts to what each customer does next." },
   { name: "Retention Analytics", icon: "/service-icons/analytics.svg", tag: "LTV", kicker: "CLEAR ATTRIBUTION", desc: "See what creates the second order, increases lifetime value and compounds over time." },
-  { name: "Rewards", icon: "/service-icons/rewards.svg", tag: "REWARDS", kicker: "POINTS & PERKS", color: "#f7c61f", desc: "Reward programs that make every purchase feel worth it and bring customers back for more." },
-  { name: "Referrals", icon: "/service-icons/referrals.svg", tag: "REFER", kicker: "WORD-OF-MOUTH GROWTH", color: "#ff6fb0", desc: "Referral incentives that turn happy customers into your most trusted acquisition channel." },
-  { name: "Loyalty", icon: "/service-icons/loyalty.svg", tag: "LOYALTY", kicker: "LONG-TERM RELATIONSHIPS", color: "#ff5a5a", desc: "Loyalty experiences that turn repeat buyers into brand advocates." },
+  { name: "Rewards", href: "/loyalty-referral-programs", icon: "/service-icons/rewards.svg", tag: "REWARDS", kicker: "POINTS & PERKS", color: "#f7c61f", desc: "Reward programs that make every purchase feel worth it and bring customers back for more." },
+  { name: "Referrals", href: "/loyalty-referral-programs", icon: "/service-icons/referrals.svg", tag: "REFER", kicker: "WORD-OF-MOUTH GROWTH", color: "#ff6fb0", desc: "Referral incentives that turn happy customers into your most trusted acquisition channel." },
+  { name: "Loyalty", href: "/loyalty-referral-programs", icon: "/service-icons/loyalty.svg", tag: "LOYALTY", kicker: "LONG-TERM RELATIONSHIPS", color: "#ff5a5a", desc: "Loyalty experiences that turn repeat buyers into brand advocates." },
 ];
 
 const cases = [
@@ -149,7 +151,7 @@ const lifecycleIcons = [
 ];
 const processSteps = [
   { n: "01", name: "Diagnose", art: "radar", desc: "Audit the data, journeys, creative and economics.", detail: "We identify lifecycle leaks, measurement gaps and the highest-value opportunities.", output: "Opportunity map", duration: "WEEK 01", bars: [48, 72, 38] },
-  { n: "02", name: "Design", art: "canvas", desc: "Map the lifecycle and prioritize the biggest levers.", detail: "Every channel, trigger and message gets a clear role in the customer relationship.", output: "Journey blueprint", duration: "WEEK 02", bars: [68, 44, 82] },
+  { n: "02", name: "Design", art: "journey", desc: "Map the lifecycle and prioritize the biggest levers.", detail: "Every channel, trigger and message gets a clear role in the customer relationship.", output: "Journey blueprint", duration: "WEEK 02", bars: [68, 44, 82] },
   { n: "03", name: "Deploy", art: "rocket", desc: "Build, test and launch the connected experience.", detail: "We turn the blueprint into production-ready flows, campaigns and measurement.", output: "Live retention system", duration: "WEEKS 03–04", bars: [35, 64, 94] },
   { n: "04", name: "Compound", art: "growth", desc: "Measure, learn and improve every cycle.", detail: "A continuous testing rhythm converts customer behavior into stronger performance.", output: "Growth cadence", duration: "ONGOING", bars: [78, 91, 63] },
 ];
@@ -160,9 +162,17 @@ const integrationsReversed = integrations.slice().reverse();
 const SHOW_WORK = false;
 const SHOW_MASTERCLASS = false;
 
+const journeyNodes = [
+  { icon: "order", x: 32, y: 59, color: "#9487ff" },
+  { icon: "email", x: 70, y: 59, color: "#d65cff" },
+  { icon: "whatsapp", x: 106, y: 24, color: "#25d366" },
+  { icon: "sms", x: 106, y: 94, color: "#f08c28" },
+  { icon: "loyalty", x: 148, y: 59, color: "#d8ff3e" },
+];
+
 function StepArt({ kind }: { kind: string }) {
   if (kind === "radar") return <><em className="rd-ring r1"/><em className="rd-ring r2"/><em className="rd-ring r3"/><em className="rd-cross"/><em className="rd-beam"/><em className="rd-dot d1"/><em className="rd-dot d2"/><em className="rd-dot d3"/><em className="rd-core"/></>;
-  if (kind === "canvas") return <><em className="ds-canvas"><em className="ds-sun"/><em className="ds-hill"/></em><em className="ds-layer l1"/><em className="ds-type">Aa</em><em className="ds-sw"><em/><em/><em/><em/></em><em className="ds-cursor"/></>;
+  if (kind === "journey") return <svg className="jm-svg" viewBox="0 0 180 118"><path className="jm-path" d="M32 59H70M70 59C90 59 84 24 106 24M70 59C90 59 84 94 106 94M106 24C128 24 124 59 148 59M106 94C128 94 124 59 148 59"/>{journeyNodes.map(n => <g key={n.icon}><rect x={n.x - 12} y={n.y - 12} width="24" height="24" rx="7" fill={n.color}/><image href={`/service-icons/${n.icon}.svg`} x={n.x - 7} y={n.y - 7} width="14" height="14"/></g>)}<text x="32" y="86">ORDER 1</text><text x="148" y="86">ORDER 2</text></svg>;
   if (kind === "growth") return <><em className="gr-panel p1"><em/><em/></em><em className="gr-panel p2"><em/></em><svg className="gr-svg" viewBox="0 0 200 100" preserveAspectRatio="none"><defs><linearGradient id="grLine" x1="0" x2="1"><stop offset="0" stopColor="#285bff"/><stop offset=".6" stopColor="#9487ff"/><stop offset="1" stopColor="#d8ff3e"/></linearGradient><linearGradient id="grFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#9487ff" stopOpacity=".35"/><stop offset="1" stopColor="#9487ff" stopOpacity="0"/></linearGradient></defs><path className="gr-area" d="M10 82 L50 66 L88 72 L128 44 L168 30 L190 16 L190 94 L10 94Z" fill="url(#grFill)"/><path className="gr-line" pathLength="1" d="M10 82 L50 66 L88 72 L128 44 L168 30 L190 16" fill="none" stroke="url(#grLine)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg><em className="gr-pt q1"/><em className="gr-pt q2"/><em className="gr-pt q3"/><em className="gr-pt q4"/><em className="gr-pt q5"/><em className="gr-refresh"><em/></em></>;
   return <><em className="rk-star s1"/><em className="rk-star s2"/><em className="rk-star s3"/><em className="rk-star s4"/><em className="rk-rocket"><em className="rk-body"/><em className="rk-win"/><em className="rk-fin f1"/><em className="rk-fin f2"/><em className="rk-flame"/></em><em className="rk-pad"/></>;
 }
@@ -170,9 +180,6 @@ function StepArt({ kind }: { kind: string }) {
 function Arrow() { return <span aria-hidden="true">↗</span>; }
 
 export default function Home() {
-  const [menu, setMenu] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [result, setResult] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
   const engine = useRef<HTMLDivElement>(null);
   const manifest = useRef<HTMLElement>(null);
   const servicesSection = useRef<HTMLElement>(null);
@@ -303,48 +310,15 @@ export default function Home() {
     return () => observer.disconnect();
   }, []);
 
-  async function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (sending) return;
-    const form = e.currentTarget;
-    // Native `required` can be bypassed (and older browsers skip it), so enforce the consent tick here too.
-    const consent = form.elements.namedItem("consent") as HTMLInputElement;
-    if (!consent.checked) {
-      consent.setCustomValidity("Please tick the box to agree before submitting.");
-      consent.reportValidity();
-      return;
-    }
-    setSending(true); setResult(null);
-    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
-    // Accept "brand.com" as well as "https://brand.com"
-    if (data.website && !/^https?:\/\//i.test(data.website.trim())) data.website = `https://${data.website.trim()}`;
-    try {
-      const res = await fetch("/api/audit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
-      const json = await res.json().catch(() => ({})) as { error?: string };
-      if (!res.ok) throw new Error(json.error || "Please check your details.");
-      setResult({ kind: "ok", text: "You’re in. We’ll review your retention journey and reply within two business days." });
-      form.reset();
-    } catch (err) {
-      setResult({ kind: "error", text: err instanceof Error ? err.message : "Something went wrong. Please try again." });
-    } finally { setSending(false); }
-  }
-
   return (
     <main>
       <Starfield />
-      <nav className="nav shell">
-        <a className="logo" href="#top" aria-label="RetentionMax home"><img src="/retentionmax-logo.png" alt="RetentionMax" width="404" height="176" /></a>
-        <button className="menu" onClick={() => setMenu(!menu)} aria-label="Toggle navigation">MENU</button>
-        <div className={`links ${menu ? "open" : ""}`}>
-          <a href="/services">Services</a><a href="/about">About</a><a href="#process">Process</a>
-        </div>
-        <a href="#audit" className="nav-cta">Free retention audit <Arrow /></a>
-      </nav>
+      <SiteNav home />
 
       <section className="hero shell" id="top">
         <div className="eyebrow"><i /> RETENTION, ENGINEERED FOR GROWTH</div>
         <h1>Turn first-time buyers<br />into <em>lifelong</em> customers.</h1>
-        <p className="hero-copy">RetentionMax builds data-driven journeys across Email, WhatsApp, SMS and Web Push—helping brands grow repeat purchases, customer lifetime value and sustainable revenue.</p>
+        <p className="hero-copy">RetentionMax is a D2C retention marketing agency in India. We build data-driven journeys across Email, WhatsApp, SMS and Web Push that grow repeat purchases, customer lifetime value and sustainable revenue.</p>
         <div className="hero-actions"><a className="button lime" href="#audit">Get your free retention audit <Arrow /></a><a className="text-link" href="#approach">Explore our approach ↓</a></div>
         <div className="engine-scene" ref={engine} aria-label="Animated retention growth engine">
           <div className="orbit orbit-one"><b className="channel c-email"><img src="/service-icons/email.svg" alt="" width="30" height="30" /></b><b className="channel c-sms"><img src="/service-icons/sms.svg" alt="" width="30" height="30" /></b><b className="channel c-wa"><img src="/service-icons/whatsapp.svg" alt="" width="30" height="30" /></b><b className="channel c-push"><img src="/service-icons/push.svg" alt="" width="30" height="30" /></b></div>
@@ -362,6 +336,20 @@ export default function Home() {
         <div className="marquee diagonal purple"><div>{Array.from({length:4},()=>["EMAIL MARKETING","WHATSAPP","SMS","WEB PUSH","SEGMENTATION","AUTOMATION"]).flat().map((x,i)=><span key={i}>{x} ✦ </span>)}</div></div>
         <div className="marquee diagonal lime-band"><div>{Array.from({length:4},()=>["FIRST PURCHASE","ENGAGEMENT","REPEAT PURCHASE","LOYALTY","REVENUE GROWTH"]).flat().map((x,i)=><span key={i}>{x} → </span>)}</div></div>
       </div>
+
+      <section className="agency shell">
+        <div className="agency-copy">
+          <h2>A retention marketing agency for D2C brands in India</h2>
+          <div>
+            <p>RetentionMax plans, builds and runs the customer journeys that bring first-time buyers back: welcome, abandoned cart, post-purchase, replenishment and win-back. We work inside the tools you already use and measure everything against repeat purchase rate and customer lifetime value.</p>
+            <p>Our work covers <a href="/whatsapp-marketing-for-d2c">WhatsApp marketing for D2C brands</a>, <a href="/email-marketing-for-d2c">lifecycle email marketing</a>, <a href="/sms-marketing-for-d2c">SMS</a>, <a href="/web-push-for-d2c">web push</a> and <a href="/loyalty-referral-programs">loyalty and referral programs</a>. Not sure where to begin? Start with a <a href="/free-retention-audit">free retention audit</a>.</p>
+          </div>
+        </div>
+        <div className="client-logos">
+          <h3>Brands we work with</h3>
+          <ul>{clients.map(c => <li key={c.name}><img src={c.logo} alt={c.name} width={c.width} height={c.height} loading="lazy" /></li>)}</ul>
+        </div>
+      </section>
 
       <section className="manifest shell" ref={manifest}>
         <span className="section-no">02 / THE SHIFT</span>
@@ -383,7 +371,7 @@ export default function Home() {
               <article className={`service-card service-card-${index + 1}`} key={service.name}>
                 <div className="service-card-art"><i/><i/><i/><span className="service-card-icon"><img src={service.icon} alt="" width="24" height="24" /></span><b>{service.tag}</b></div>
                 <span className="service-kicker">{service.kicker}</span>
-                <h3>{service.name}</h3>
+                <h3>{service.href ? <a href={service.href}>{service.name}</a> : service.name}</h3>
                 <p>{service.desc}</p>
                 <div className="service-card-foot"><span>{service.tag}</span><b>{String(index + 1).padStart(2, "0")}</b></div>
               </article>
@@ -475,16 +463,7 @@ export default function Home() {
 
       <section className="audit" id="audit">
         <div className="shell audit-grid"><div className="audit-copy"><span className="section-no">09 / FREE RETENTION AUDIT</span><h2>Find the revenue<br />already in your<br /><em>customer base.</em></h2><p>We’ll assess your lifecycle, identify missed retention opportunities and share the clearest next moves. No generic deck. No hard sell.</p><div className="audit-badge"><b>FREE</b><span>Personalized<br />retention teardown</span></div></div>
-          <form onSubmit={submit}>
-            <div className="form-row"><label>Name *<input name="name" required minLength={2} autoComplete="name" placeholder="Your name" /></label><label>Company *<input name="company" required placeholder="Brand name" /></label></div>
-            <div className="form-row"><label>Work email *<input name="email" type="email" required autoComplete="email" placeholder="you@company.com" /></label><label>Phone number *<input name="phone" type="tel" required minLength={7} maxLength={20} pattern="[0-9+\(\)\-\s]{7,20}" title="Enter a valid phone number" autoComplete="tel" placeholder="+91 98765 43210" /></label></div>
-            <label>Website URL *<input name="website" type="text" inputMode="url" autoComplete="url" required pattern="(https?://)?([A-Za-z0-9\-]+\.)+[A-Za-z]{2,}([\/?#].*)?" title="Enter your website, for example yourbrand.com" placeholder="https://yourbrand.com" /></label>
-            <div className="form-row"><label>Monthly order volume *<select name="orderVolume" required defaultValue=""><option value="" disabled>Select range</option><option>Under 1,000</option><option>1,000–5,000</option><option>5,000–20,000</option><option>20,000+</option></select></label><label>Existing platforms<input name="platforms" placeholder="Klaviyo, Bik, CleverTap, Bitespeed…" /></label></div>
-            <label>Primary retention challenge *<textarea name="challenge" required minLength={10} placeholder="What’s keeping customers from coming back?" /></label>
-            <label className="consent"><input type="checkbox" name="consent" value="true" required onChange={e => e.currentTarget.setCustomValidity("")} onInvalid={e => e.currentTarget.setCustomValidity("Please tick the box to agree before submitting.")} /><span>I agree to be contacted about my retention audit and accept the privacy policy. <b className="req">*</b></span></label>
-            <button type="submit" className="button lime submit" disabled={sending}>{sending ? "Building your audit…" : "Get my free audit"} <Arrow /></button>
-            <p className={`form-result ${result?.kind ?? ""}`} role="status" aria-live="polite">{result?.text}</p>
-          </form>
+          <AuditForm />
         </div>
       </section>
 

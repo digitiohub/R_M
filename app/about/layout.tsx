@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
-const title = "About Us";
-const description = "Meet RetentionMax, a retention marketing agency founded by Ganesh Kamble and Vishal Singh, connecting strategy, data, creative and technology for D2C brands.";
+const title = "About RetentionMax | D2C Retention Marketing Team";
+const description = "Meet the retention marketing team helping D2C brands turn first-time buyers into repeat customers with data-led lifecycle journeys.";
 
 export const metadata: Metadata = {
-  title,
+  title: { absolute: title },
   description,
   alternates: { canonical: "/about" },
-  openGraph: { title: "About RetentionMax", description, type: "website", url: "/about", siteName: "RetentionMax", images: ["/og.jpg"] },
-  twitter: { card: "summary_large_image", title: "About RetentionMax", description, images: ["/og.jpg"] },
+  openGraph: { title, description, type: "website", url: "/about", siteName: "RetentionMax", images: ["/og.jpg"] },
+  twitter: { card: "summary_large_image", title, description, images: ["/og.jpg"] },
 };
 
 const breadcrumb = {

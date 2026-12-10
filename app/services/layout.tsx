@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-const title = "Retention Marketing Services";
-const description = "Explore RetentionMax services across Email, WhatsApp, SMS, Web Push, segmentation, automation and retention analytics.";
+const title = "Email, WhatsApp and SMS Retention Services";
+const description = "Email, WhatsApp, SMS and Web Push marketing, loyalty and referral programs built for D2C brands. Get a free retention audit from RetentionMax.";
 
 export const metadata: Metadata = {
   title,

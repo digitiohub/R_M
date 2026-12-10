@@ -98,9 +98,7 @@ Create a new Coolify application from this Git repository and select
 **Dockerfile** as the build pack. Keep the Dockerfile location as `/Dockerfile`
 and set the container port to `3000`.
 
-If the public WhatsApp number needs to differ from the built-in fallback, add
-`NEXT_PUBLIC_RETENTIONMAX_WHATSAPP` as a Coolify build-time variable, using
-digits only (including the country code), and redeploy. Coolify can manage the
+The WhatsApp number and social links live in `app/content/site.ts`. Coolify can manage the
 domain and HTTPS proxy; the container itself listens on `0.0.0.0:3000`.
 
 The image includes a health check against `/`. No custom start command is

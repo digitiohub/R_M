@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { matchFaq } from "./content/faq";
+import { whatsappLink } from "./content/site";
 
 type Message = { id: number; from: "bot" | "user"; text: string; feedback?: "up" | "down" };
 type Profile = { name?: string; email?: string; phone?: string; consent?: boolean };
@@ -41,9 +42,6 @@ function answerFor(input: string, name?: string) {
 }
 
 export default function RetentionChat() {
-  const whatsappNumber = (process.env.NEXT_PUBLIC_RETENTIONMAX_WHATSAPP || "919545553455").replace(/\D/g, "");
-  const whatsappMessage = encodeURIComponent("Hi RetentionMax, I’d like to discuss improving customer retention for my brand.");
-  const whatsappHref = whatsappNumber ? `https://wa.me/${whatsappNumber}?text=${whatsappMessage}` : "#audit";
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([{ id: 1, from: "bot", text: welcome }]);
   const [profile, setProfile] = useState<Profile>({});
@@ -183,7 +181,7 @@ export default function RetentionChat() {
         {leadForm && <form className="chat-lead" onSubmit={submitLead}><b>Contact the team</b><input name="name" required minLength={2} defaultValue={profile.name} placeholder="Your name"/><input name="email" type="email" required defaultValue={profile.email} placeholder="Work email"/><input name="phone" required minLength={7} defaultValue={profile.phone} placeholder="Phone number"/><label><input type="checkbox" required/> I agree to save these details on this device and be contacted by RetentionMax.</label><button type="submit">Save details <span>↗</span></button><button type="button" onClick={() => setLeadForm(false)}>Cancel</button></form>}
         <div ref={endRef}/>
       </div>
-      <a className="chat-whatsapp" href={whatsappHref} target={whatsappNumber ? "_blank" : undefined} rel={whatsappNumber ? "noreferrer" : undefined} onClick={() => { if (!whatsappNumber) setOpen(false); }}><b>◉</b><span>{whatsappNumber ? "Chat with the team on WhatsApp" : "Request a WhatsApp callback"}<small>{whatsappNumber ? "Opens WhatsApp" : "Complete the contact form"}</small></span><i>↗</i></a>
+      <a className="chat-whatsapp" href={whatsappLink()} target="_blank" rel="noreferrer"><b>◉</b><span>Chat with the team on WhatsApp<small>Opens WhatsApp</small></span><i>↗</i></a>
       <form className="chat-input" onSubmit={event => { event.preventDefault(); send(input); }}><input value={input} onChange={event => setInput(event.target.value)} placeholder={leadStage === "name" ? "Enter your name…" : leadStage === "challenge" ? "Describe your challenge…" : leadStage === "email" ? "Enter your work email…" : leadStage === "phone" ? "Enter phone with country code…" : "Ask a detailed question…"} aria-label="Chat message"/><button aria-label="Send message">↗</button></form>
       <small className="chat-memory">Conversation memory is stored only on this device.</small>
     </section>}

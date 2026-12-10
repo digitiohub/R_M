@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { faq } from "./content/site";
+import { contact, faq } from "./content/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.retentionmax.in"),
-  title: { default: "Retention Marketing Agency for D2C Brands | RetentionMax", template: "%s | RetentionMax" },
-  description: "RetentionMax is a retention marketing agency for D2C brands. Lifecycle journeys across Email, WhatsApp, SMS and Web Push that grow repeat purchases and CLTV.",
+  title: { default: "D2C Retention Marketing Agency in India | RetentionMax", template: "%s | RetentionMax" },
+  description: "RetentionMax is a retention marketing agency for D2C brands in India. Email, WhatsApp, SMS and Web Push journeys that lift repeat purchases and CLTV.",
   alternates: { canonical: "/" },
   openGraph: { title: "RetentionMax — Turn First-Time Buyers Into Lifelong Customers", description: "A retention marketing agency helping D2C brands grow repeat purchases and customer lifetime value.", type: "website", url: "/", siteName: "RetentionMax", locale: "en_IN", images: [{ url: "/og.jpg", width: 1734, height: 907, alt: "RetentionMax retention growth engine" }] },
-  twitter: { card: "summary_large_image", title: "Retention Marketing Agency for D2C Brands | RetentionMax", description: "Turn first-time buyers into lifelong customers.", images: ["/og.jpg"] },
+  twitter: { card: "summary_large_image", title: "D2C Retention Marketing Agency in India | RetentionMax", description: "Turn first-time buyers into lifelong customers.", images: ["/og.jpg"] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   applicationName: "RetentionMax",
   category: "marketing",
@@ -33,8 +33,10 @@ const schema = {
       logo: `${site}/icon-512.png`,
       image: `${site}/og.jpg`,
       description: "Retention marketing agency for D2C brands: lifecycle automation, CLTV and cohort analytics, WhatsApp, email, SMS and web push.",
-      areaServed: "Worldwide",
-      ...(process.env.NEXT_PUBLIC_RETENTIONMAX_LINKEDIN ? { sameAs: [process.env.NEXT_PUBLIC_RETENTIONMAX_LINKEDIN] } : {}),
+      areaServed: ["India", "Worldwide"],
+      sameAs: [contact.linkedin, contact.instagram],
+      telephone: `+${contact.whatsapp}`,
+      contactPoint: { "@type": "ContactPoint", contactType: "sales", telephone: `+${contact.whatsapp}`, areaServed: "IN" },
       founder: [
         { "@type": "Person", name: "Ganesh Kamble", jobTitle: "Co-founder", url: "https://thecltvguy.retentionmax.in" },
         { "@type": "Person", name: "Vishal Singh", jobTitle: "Co-founder" },
@@ -48,6 +50,8 @@ const schema = {
   ],
 };
 
+const gaId = process.env.NEXT_PUBLIC_GA_ID;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} /></body></html>;
+  return <html lang="en"><body>{children}<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />{gaId && <><script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} /><script dangerouslySetInnerHTML={{ __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","${gaId}")` }} /></>}</body></html>;
 }
