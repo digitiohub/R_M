@@ -347,7 +347,10 @@ export default function Home() {
         </div>
         <div className="client-logos">
           <h3>Brands we work with</h3>
-          <ul>{clients.map(c => <li key={c.name}><img src={c.logo} alt={c.name} width={c.width} height={c.height} loading="lazy" /></li>)}</ul>
+          <div className="client-marquee">
+            {/* The list runs twice so the strip loops without a gap; the copy is hidden from screen readers. */}
+            <ul>{[...clients, ...clients].map((c, i) => <li key={i} aria-hidden={i >= clients.length || undefined}><img src={c.logo} alt={i < clients.length ? c.name : ""} width={c.width} height={c.height} loading="lazy" /></li>)}</ul>
+          </div>
         </div>
       </section>
 

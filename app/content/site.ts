@@ -7,7 +7,7 @@ export const contact = {
   linkedin: "https://www.linkedin.com/company/retention-max/",
   instagram: "https://www.instagram.com/retention_max",
   /** Digits only, with country code. */
-  whatsapp: "919137334282",
+  whatsapp: "919545553455",
 };
 
 export const whatsappLink = (text = "Hi RetentionMax, I’d like to discuss improving customer retention for my brand.") =>
@@ -19,6 +19,20 @@ export const clients = [
   { name: "Outdoor Goats", logo: "/clients/outdoor-goats.png", width: 398, height: 35 },
   { name: "Bliss Natural", logo: "/clients/bliss-natural.png", width: 132, height: 90 },
   { name: "PetChef", logo: "/petchef-logo.png", width: 320, height: 96 },
+  { name: "Mackly", logo: "/clients/mackly.png", width: 234, height: 80 },
+  { name: "MuscleTech India", logo: "/clients/muscletech.png", width: 168, height: 80 },
+  { name: "Fizzy Goblet", logo: "/clients/fizzy-goblet.png", width: 55, height: 80 },
+  { name: "Samah", logo: "/clients/samah.png", width: 181, height: 74 },
+  { name: "Swashaa", logo: "/clients/swashaa.png", width: 550, height: 80 },
+  { name: "Lumina Breeze", logo: "/clients/lumina-breeze.png", width: 124, height: 80 },
+  { name: "Vagabond Experiences", logo: "/clients/vagabond-experiences.png", width: 294, height: 80 },
+  { name: "Bubber Couture", logo: "/clients/bubber-couture.png", width: 125, height: 80 },
+  { name: "Avana New Zealand", logo: "/clients/avana-new-zealand.png", width: 408, height: 80 },
+  { name: "Hamster London", logo: "/clients/hamster-london.png", width: 219, height: 80 },
+  { name: "The Dough Therapy", logo: "/clients/dough-therapy.png", width: 178, height: 80 },
+  { name: "Floral Art", logo: "/clients/floral-art.png", width: 61, height: 75 },
+  { name: "Kashmkari", logo: "/clients/kashmkari.png", width: 131, height: 80 },
+  { name: "The Leaf Bud", logo: "/clients/leaf-bud.png", width: 80, height: 80 },
 ];
 
 export type Testimonial = { quote: string; name: string; role: string; logo?: { src: string; alt: string } };

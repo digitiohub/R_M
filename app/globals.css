@@ -336,9 +336,14 @@ form label{font-size:11px}
 .agency-copy a:hover,.lp-section>p a:hover{color:var(--lime)}
 .client-logos{margin-top:60px}
 .client-logos h3{margin:0 0 22px;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
-.client-logos ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0;padding:0}
-.client-logos li{display:grid;place-items:center;height:112px;padding:18px 24px;border-radius:18px;background:#fff}
-.client-logos img{display:block;width:auto;height:auto;max-width:min(100%,190px);max-height:70px}
+.client-marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.client-logos ul{list-style:none;display:flex;gap:14px;width:max-content;margin:0;padding:0;animation:client-scroll 70s linear infinite}
+.client-marquee:hover ul{animation-play-state:paused}
+.client-logos li{flex:0 0 220px;display:grid;place-items:center;height:112px;padding:18px 24px;border-radius:18px;background:#fff}
+.client-logos img{display:block;width:auto;height:auto;max-width:min(100%,170px);max-height:64px}
+/* Half the doubled list plus half a gap lands the copy exactly where the original started. */
+@keyframes client-scroll{to{transform:translateX(calc(-50% - 7px))}}
+@media(prefers-reduced-motion:reduce){.client-marquee{overflow-x:auto}.client-logos ul{animation:none}}
 /* Service landing pages, free audit page and blog */
 .lp-hero{padding:90px 0 80px}
 .lp-hero h1,.lp-article h1{font-size:clamp(40px,6vw,92px);line-height:.95;letter-spacing:-.055em;font-weight:580;max-width:1100px;margin:34px 0 28px}
@@ -367,8 +372,8 @@ form label{font-size:11px}
 .lp-article section li{margin-bottom:10px}
 .services-page .rewards-grid:has(>:nth-child(6)){grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
 .services-close a{align-content:center;gap:8px;padding:24px}
-@media(max-width:900px){.agency-copy,.lp-split{grid-template-columns:1fr;gap:24px}.client-logos ul{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.agency{padding:50px 0 70px}.lp-hero{padding:50px 0}.lp-section{padding:44px 0}.client-logos li{height:92px;padding:14px}}
+@media(max-width:900px){.agency-copy,.lp-split{grid-template-columns:1fr;gap:24px}}
+@media(max-width:560px){.agency{padding:50px 0 70px}.lp-hero{padding:50px 0}.lp-section{padding:44px 0}.client-logos li{flex-basis:160px;height:92px;padding:14px}}
 .lp-article p a,.lp-article li>a:not(.lp-links a),.consent a{text-decoration:underline;text-underline-offset:3px}
 /* Phones grew the page to fit the tilted ribbons, pushing the chat button off screen */
 main{overflow-x:clip}
